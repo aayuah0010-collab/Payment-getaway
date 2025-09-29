@@ -1,0 +1,287 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Secure Payment Gateway</title>  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">  
+    <style>  
+        /* Custom styles for high-class professional look */  
+        body {  
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;  
+        }  
+        .bg-primary-gradient {  
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);  
+        }  
+        .text-primary-gradient {  
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+            background-clip: text;  
+        }  
+        .shadow-professional {  
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);  
+        }  
+        .hover-shadow-professional {  
+            transition: all 0.3s ease;  
+        }  
+        .hover-shadow-professional:hover {  
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);  
+        }  
+        .btn-transition {  
+            transition: all 0.2s ease;  
+        }  
+        .btn-transition:hover {  
+            transform: translateY(-1px);  
+        }  
+        input:focus {  
+            outline: none;  
+            ring: 2px solid #3b82f6;  
+        }  
+    </style>  
+</head>  
+<body class="min-h-screen bg-gray-50 py-12 px-4">  
+    <div class="max-w-6xl mx-auto">  
+        <!-- Header -->  
+        <div class="text-center mb-12 bg-white shadow-professional rounded-xl p-8">  
+            <h1 class="text-5xl font-bold text-primary-gradient mb-4">  
+                Secure Payment Gateway  
+            </h1>  
+            <p class="text-gray-600 text-xl font-medium">100% Trusted & Secure Payments</p>  
+        </div>  <div class="grid lg:grid-cols-2 gap-8">  
+        <!-- QR Code Section -->  
+        <div class="bg-white shadow-professional rounded-xl overflow-hidden">  
+            <div class="p-8 text-center border-b border-gray-100">  
+                <h2 class="text-3xl font-semibold text-gray-800 mb-2">Scan QR Code</h2>  
+                <p class="text-gray-600">  
+                    Scan to pay directly to our UPI ID  
+                </p>  
+            </div>  
+            <div class="p-8 text-center">  
+                <div class="mb-6 p-6 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg shadow-inner">  
+                    <img   
+                        src="https://ik.imagekit.io/hlexrii0o/upi_qr_ayush.png?updatedAt=1759134681261"   
+                        alt="Secure Payment QR Code"   
+                        class="w-48 h-48 mx-auto rounded-lg shadow-md"  
+                    />  
+                </div>  
+                <div class="bg-gray-50 p-6 rounded-lg shadow-inner">  
+                    <p class="font-mono text-sm text-gray-700 break-all font-semibold mb-4">  
+                        9516103483@fam  
+                    </p>  
+                    <button   
+                        id="copyUpiBtn"  
+                        class="bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 rounded-lg shadow-md px-6 py-3 text-sm font-medium btn-transition"  
+                    >  
+                        <i class="fas fa-copy mr-2"></i>Copy UPI ID  
+                    </button>  
+                </div>  
+            </div>  
+        </div>  
+
+        <!-- Payment Form Section -->  
+        <div class="bg-white shadow-professional rounded-xl overflow-hidden" id="paymentSection">  
+            <div class="p-8 border-b border-gray-100">  
+                <h2 class="text-3xl font-semibold text-gray-800 mb-2">Make Payment</h2>  
+                <p class="text-gray-600">  
+                    Enter amount and choose payment method  
+                </p>  
+            </div>  
+            <div class="p-8">  
+                <!-- Amount Input Form -->  
+                <div id="amountForm" class="space-y-6">  
+                    <div class="space-y-2">  
+                        <label for="amount" class="text-lg font-semibold text-gray-700 block">Enter Amount (₹)</label>  
+                        <input  
+                            id="amount"  
+                            type="number"  
+                            placeholder="0.00"  
+                            min="1"  
+                            step="0.01"  
+                            class="w-full px-4 py-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg shadow-sm"  
+                            required  
+                        />  
+                    </div>  
+                    <button   
+                        id="proceedBtn"  
+                        type="submit"  
+                        class="w-full bg-primary-gradient text-white font-semibold py-4 rounded-lg shadow-md btn-transition text-lg"  
+                    >  
+                        Proceed to Pay  
+                    </button>  
+                </div>  
+
+                <!-- Payment Confirmation Display -->  
+                <div id="paymentDisplay" class="hidden space-y-6">  
+                    <div class="bg-green-50 border border-green-200 p-6 rounded-lg">  
+                        <p class="font-semibold text-green-800 text-lg">Payment Amount: ₹<span id="displayAmount"></span></p>  
+                        <p class="text-sm text-green-600 mt-1">UPI ID: 9516103483@fam</p>  
+                    </div>  
+
+                    <div class="space-y-4">  
+                        <h4 class="font-semibold text-gray-800 text-lg">Choose Payment App:</h4>  
+                        <button class="upi-btn w-full bg-gradient-to-r from-purple-600 to-purple-800 text-white font-semibold py-4 rounded-lg shadow-md btn-transition px-4 flex items-center justify-start" data-app="Google Pay">  
+                            <i class="fas fa-google-wallet mr-3 text-lg"></i>  
+                            <span>Google Pay</span>  
+                        </button>  
+                        <button class="upi-btn w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white font-semibold py-4 rounded-lg shadow-md btn-transition px-4 flex items-center justify-start" data-app="PhonePe">  
+                            <i class="fas fa-mobile-alt mr-3 text-lg"></i>  
+                            <span>PhonePe</span>  
+                        </button>  
+                        <button class="upi-btn w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-white font-semibold py-4 rounded-lg shadow-md btn-transition px-4 flex items-center justify-start" data-app="Paytm">  
+                            <i class="fas fa-wallet mr-3 text-lg"></i>  
+                            <span>Paytm</span>  
+                        </button>  
+                        <button class="upi-btn w-full bg-gradient-to-r from-green-600 to-green-800 text-white font-semibold py-4 rounded-lg shadow-md btn-transition px-4 flex items-center justify-start" data-app="BHIM UPI">  
+                            <i class="fas fa-university mr-3 text-lg"></i>  
+                            <span>BHIM UPI</span>  
+                        </button>  
+                        <button class="upi-btn w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold py-4 rounded-lg shadow-md btn-transition px-4 flex items-center justify-start" data-app="Amazon Pay">  
+                            <i class="fab fa-amazon mr-3 text-lg"></i>  
+                            <span>Amazon Pay</span>  
+                        </button>  
+                    </div>  
+
+                    <button   
+                        id="changeAmountBtn"  
+                        class="w-full bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold py-4 rounded-lg shadow-md btn-transition text-lg"  
+                    >  
+                        Change Amount  
+                    </button>  
+                </div>  
+
+                <!-- Payment Success State -->  
+                <div id="successState" class="hidden text-center space-y-6 p-8">  
+                    <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto shadow-lg">  
+                        <i class="fas fa-check text-white text-3xl"></i>  
+                    </div>  
+                    <h3 class="text-2xl font-semibold text-green-600">Payment Initiated!</h3>  
+                    <p class="text-gray-600">  
+                        Redirecting to payment app... Please complete the payment there.  
+                    </p>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+
+    <!-- Trust Indicators -->  
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">  
+        <div class="text-center p-6 bg-white rounded-xl shadow-professional hover-shadow-professional">  
+            <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-md">  
+                <i class="fas fa-shield-alt text-green-600 text-xl"></i>  
+            </div>  
+            <p class="font-semibold text-gray-800 text-lg">100% Secure</p>  
+        </div>  
+
+        <div class="text-center p-6 bg-white rounded-xl shadow-professional hover-shadow-professional">  
+            <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-md">  
+                <i class="fas fa-bolt text-blue-600 text-xl"></i>  
+            </div>  
+            <p class="font-semibold text-gray-800 text-lg">Instant Transfer</p>  
+        </div>  
+
+        <div class="text-center p-6 bg-white rounded-xl shadow-professional hover-shadow-professional">  
+            <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-md">  
+                <i class="fas fa-lock text-purple-600 text-xl"></i>  
+            </div>  
+            <p class="font-semibold text-gray-800 text-lg">Encrypted</p>  
+        </div>  
+
+        <div class="text-center p-6 bg-white rounded-xl shadow-professional hover-shadow-professional">  
+            <div class="w-14 h-14 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-md">  
+                <i class="fas fa-headset text-orange-600 text-xl"></i>  
+            </div>  
+            <p class="font-semibold text-gray-800 text-lg">24/7 Support</p>  
+        </div>  
+    </div>  
+
+    <!-- Footer Note -->  
+    <div class="mt-12 text-center bg-white p-8 rounded-xl shadow-professional">  
+        <p class="font-medium text-gray-700 text-lg mb-2">Payments are processed securely through UPI. Your transaction is protected by bank-grade security.</p>  
+        <p class="text-gray-500">© 2024 Secure Payment Gateway. All rights reserved.</p>  
+    </div>  
+</div>  
+
+<script>  
+    // State variables  
+    let amount = '';  
+    let showPaymentOptions = false;  
+    let paymentConfirmed = false;  
+
+    const upiId = '9516103483@fam';  
+
+    // DOM elements  
+    const amountInput = document.getElementById('amount');  
+    const proceedBtn = document.getElementById('proceedBtn');  
+    const amountForm = document.getElementById('amountForm');  
+    const paymentDisplay = document.getElementById('paymentDisplay');  
+    const successState = document.getElementById('successState');  
+    const displayAmount = document.getElementById('displayAmount');  
+    const changeAmountBtn = document.getElementById('changeAmountBtn');  
+    const copyUpiBtn = document.getElementById('copyUpiBtn');  
+    const upiBtns = document.querySelectorAll('.upi-btn');  
+
+    // Handle amount input  
+    amountInput.addEventListener('input', (e) => {  
+        amount = e.target.value;  
+        proceedBtn.textContent = `Proceed to Pay ₹${amount || '0'}`;  
+    });  
+
+    // Handle form submit  
+    proceedBtn.addEventListener('click', (e) => {  
+        e.preventDefault();  
+        if (amount && parseFloat(amount) > 0) {  
+            showPaymentOptions = true;  
+            displayAmount.textContent = amount;  
+            amountForm.classList.add('hidden');  
+            paymentDisplay.classList.remove('hidden');  
+        } else {  
+            alert('Please enter a valid amount greater than 0.');  
+        }  
+    });  
+
+    // Handle UPI app selection  
+    upiBtns.forEach(btn => {  
+        btn.addEventListener('click', () => {  
+            const appName = btn.dataset.app;  
+            paymentConfirmed = true;  
+            paymentDisplay.classList.add('hidden');  
+            successState.classList.remove('hidden');  
+            setTimeout(() => {  
+                alert(`Redirecting to ${appName} for payment of ₹${amount}`);  
+                // In real implementation, open UPI deep link  
+            }, 1000);  
+        });  
+    });  
+
+    // Handle change amount  
+    changeAmountBtn.addEventListener('click', () => {  
+        showPaymentOptions = false;  
+        paymentConfirmed = false;  
+        amountForm.classList.remove('hidden');  
+        paymentDisplay.classList.add('hidden');  
+        successState.classList.add('hidden');  
+        amountInput.value = '';  
+        amount = '';  
+        proceedBtn.textContent = 'Proceed to Pay';  
+    });  
+
+    // Handle copy UPI ID  
+    copyUpiBtn.addEventListener('click', async () => {  
+        try {  
+            await navigator.clipboard.writeText(upiId);  
+            const originalText = copyUpiBtn.innerHTML;  
+            copyUpiBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';  
+            copyUpiBtn.classList.add('bg-green-100', 'text-green-700', 'border-green-300');  
+            setTimeout(() => {  
+                copyUpiBtn.innerHTML = originalText;  
+                copyUpiBtn.classList.remove('bg-green-100', 'text-green-700', 'border-green-300');  
+            }, 2000);  
+        } catch (err) {  
+            alert('Failed to copy UPI ID');  
+        }  
+    });  
+</script>
+
+</body>  
+</html>
